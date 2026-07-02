@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ A&Z Half Year Anniversary ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Trebuchet MS',sans-serif;
+    background:linear-gradient(-45deg,#ff4b91,#ff6fa8,#6a5cff,#1b1b3a);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    z-index:5;
+    padding:20px;
+}
+
+h1{
+    font-size:3em;
+    margin-bottom:10px;
+    text-shadow:0 0 15px pink;
+}
+
+.subtitle{
+    font-size:1.2em;
+    opacity:.9;
+    margin-bottom:35px;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.box{
+    width:120px;
+    height:120px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    border:2px solid rgba(255,255,255,.3);
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.number{
+    font-size:2.6em;
+    font-weight:bold;
+}
+
+.label{
+    font-size:1em;
+    opacity:.9;
+}
+
+.footer{
+    margin-top:35px;
+    font-size:1.2em;
+    color:#ffe8f5;
+}
+
+.heart{
+    position:absolute;
+    color:#ffb3d9;
+    animation:float linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+30%{
+opacity:1;
+}
+to{
+transform:translateY(-120px) scale(1.4);
+opacity:0;
+}
+}
+
+#finished{
+display:none;
+font-size:2.5em;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:2em;
+}
+
+.box{
+width:90px;
+height:90px;
+}
+
+.number{
+font-size:2em;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ A & Z ❤️</h1>
+
+<div class="subtitle">
+Half a Year Together 🌎❤️
+</div>
+
+<div id="countdown" class="countdown">
+
+<div class="box">
+<div class="number" id="days">0</div>
+<div class="label">Days</div>
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+<div class="label">Hours</div>
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+<div class="label">Minutes</div>
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+<div class="label">Seconds</div>
+</div>
+
+</div>
+
+<div class="footer">
+It always has been A-Z,<br>
+but since <b>03/01/2026</b> it became <b>A&Z ❤️🌎</b>
+</div>
+
+<div id="finished">
+🎉❤️ Happy Half Year Anniversary Anhar ❤️🎉
+</div>
+
+</div>
+
+<script>
+
+// Target date (July 3, 2026 00:00:00)
+const target = new Date("July 3, 2026 00:00:00").getTime();
+
+function updateCountdown(){
+
+const now = new Date().getTime();
+
+const distance = target - now;
+
+if(distance <= 0){
+
+document.getElementById("countdown").style.display="none";
+document.querySelector(".footer").style.display="none";
+document.getElementById("finished").style.display="block";
+
+return;
+
+}
+
+const days=Math.floor(distance/(1000*60*60*24));
+
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+
+const seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").textContent=days;
+document.getElementById("hours").textContent=hours;
+document.getElementById("minutes").textContent=minutes;
+document.getElementById("seconds").textContent=seconds;
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+12)+"px";
+
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,350);
+
+</script>
+
+</body>
+</html>
